@@ -172,7 +172,7 @@
       '<div class="flex between" style="margin-bottom:8px"><span class="muted">People</span><b>× ' + summary.people + '</b></div>' +
       '<div class="flex between" style="border-top:1px solid var(--line);padding-top:8px"><span><b>Total</b></span><b style="color:var(--orange);font-size:1.15rem">' + inr(summary.total) + '</b></div>' +
       '</div>' +
-      '<button class="btn btn-primary btn-block btn-lg" id="payProceed"><i class="fa-solid fa-lock"></i> Pay with PhonePe</button>' +
+      '<button class="btn btn-primary btn-block btn-lg" id="payProceed"><i class="fa-solid fa-lock"></i> Pay</button>' +
       '<p class="muted" style="font-size:.78rem;margin-top:10px">UPI · QR · Net banking · Credit / Debit card</p>' +
       '</div>';
     document.body.appendChild(m);
@@ -186,7 +186,7 @@
       proceed.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Opening PhonePe…';
       onConfirm(function fail(msg) {
         proceed.disabled = false;
-        proceed.innerHTML = '<i class="fa-solid fa-lock"></i> Pay with PhonePe';
+        proceed.innerHTML = '<i class="fa-solid fa-lock"></i> Pay';
         var err = m.querySelector('.pay-err');
         if (!err) {
           err = document.createElement('p');
