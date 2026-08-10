@@ -148,6 +148,105 @@
   window.SS = window.SS || {};
   window.SS.wireForms = wireForms;
 
+  // ── Pay now & Book (PhonePe) ────────────────────────────────────────────────
+  function inr(paise) {
+    if (window.SS && typeof window.SS.fmtINR === 'function') return window.SS.fmtINR(paise);
+    return '₹' + Number(paise || 0).toLocaleString('en-IN');
+  }
+
+  function payModal(summary, onConfirm) {
+    var existing = document.getElementById('payModal');
+    if (existing) existing.remove();
+    var m = document.createElement('div');
+    m.className = 'modal open';
+    m.id = 'payModal';
+    m.setAttribute('aria-hidden', 'false');
+    m.innerHTML =
+      '<div class="modal-box" style="max-width:420px;padding:28px;text-align:center">' +
+      '<button class="modal-close" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>' +
+      '<div style="font-size:2rem;color:var(--orange);margin-bottom:6px"><i class="fa-solid fa-indian-rupee-sign"></i></div>' +
+      '<h2 style="font-size:1.25rem;margin-bottom:4px">Confirm & pay</h2>' +
+      '<p class="muted" style="margin:0 0 16px;font-size:.9rem">' + summary.trek + '</p>' +
+      '<div style="text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px">' +
+      '<div class="flex between" style="margin-bottom:8px"><span class="muted">Price / person</span><b>' + inr(summary.unit) + '</b></div>' +
+      '<div class="flex between" style="margin-bottom:8px"><span class="muted">People</span><b>× ' + summary.people + '</b></div>' +
+      '<div class="flex between" style="border-top:1px solid var(--line);padding-top:8px"><span><b>Total</b></span><b style="color:var(--orange);font-size:1.15rem">' + inr(summary.total) + '</b></div>' +
+      '</div>' +
+      '<button class="btn btn-primary btn-block btn-lg" id="payProceed"><i class="fa-solid fa-lock"></i> Pay with PhonePe</button>' +
+      '<p class="muted" style="font-size:.78rem;margin-top:10px">UPI · QR · Net banking · Credit / Debit card</p>' +
+      '</div>';
+    document.body.appendChild(m);
+    function close() { m.classList.remove('open'); m.remove(); }
+    m.addEventListener('click', function (e) {
+      if (e.target === m || e.target.closest('[data-close]')) close();
+    });
+    var proceed = m.querySelector('#payProceed');
+    proceed.addEventListener('click', function () {
+      proceed.disabled = true;
+      proceed.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Opening PhonePe…';
+      onConfirm(function fail(msg) {
+        proceed.disabled = false;
+        proceed.innerHTML = '<i class="fa-solid fa-lock"></i> Pay with PhonePe';
+        var err = m.querySelector('.pay-err');
+        if (!err) {
+          err = document.createElement('p');
+          err.className = 'pay-err';
+          err.style.cssText = 'color:#ff6b7a;font-size:.85rem;margin-top:10px';
+          proceed.parentNode.appendChild(err);
+        }
+        err.textContent = msg || 'Payment could not be started. Please try again.';
+      });
+    });
+  }
+
+  function startPayment(form, btn) {
+    var data = collect(form);
+    if (!data.name || data.name.length < 2) { status(form, 'Please enter your name.', 'error'); return; }
+    if (!EMAIL_RE.test(data.email || '')) { status(form, 'Please enter a valid email address.', 'error'); return; }
+    var people = Math.max(1, parseInt(data.people, 10) || 1);
+    var unit = parseInt(btn.getAttribute('data-unit'), 10) || 0;
+
+    payModal(
+      { trek: data.trek || data.subject || 'Trek booking', unit: unit, people: people, total: unit * people },
+      function (fail) {
+        fetch('/api/payment?action=initiate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            slug: data.slug,
+            people: people,
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            city: data.city,
+            tShirtSize: data.tShirtSize,
+            emergencyContact: data.emergencyContact,
+            message: data.message,
+            website: data.website,
+          }),
+        })
+          .then(function (r) { return r.json().catch(function () { return {}; }); })
+          .then(function (res) {
+            if (res && res.ok && res.redirectUrl) {
+              window.location.href = res.redirectUrl;
+            } else {
+              fail((res && res.error) || 'Payment could not be started.');
+            }
+          })
+          .catch(function () { fail('Network error. Please try again.'); });
+      }
+    );
+  }
+
+  document.addEventListener('click', function (e) {
+    var payBtn = e.target.closest ? e.target.closest('[data-pay-now]') : null;
+    if (!payBtn) return;
+    var form = payBtn.closest('form[data-form]');
+    if (!form) return;
+    e.preventDefault();
+    startPayment(form, payBtn);
+  });
+
   function boot() {
     wireForms(document);
     // Reward modal close.

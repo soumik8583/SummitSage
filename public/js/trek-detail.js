@@ -222,6 +222,7 @@
     '<input type="text" name="website" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
     '<input type="hidden" name="subject" value="' + t.name + '">' +
     '<input type="hidden" name="trek" value="' + t.name + '">' +
+    '<input type="hidden" name="slug" value="' + t.slug + '">' +
     '<div class="form-row"><div class="form-group"><label>Full name <span class="req">*</span></label><input class="control" name="name" required></div>' +
     '<div class="form-group"><label>Email <span class="req">*</span></label><input class="control" type="email" name="email" required></div></div>' +
     '<div class="form-row"><div class="form-group"><label>WhatsApp number</label><input class="control" name="phone" placeholder="+91"></div>' +
@@ -230,7 +231,10 @@
     '<div class="form-group"><label>T-shirt size</label><select class="control" name="tShirtSize"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div></div>' +
     '<div class="form-group"><label>Emergency contact</label><input class="control" name="emergencyContact" placeholder="Name & phone"></div>' +
     '<div class="form-group"><label>Anything we should know?</label><textarea class="control" name="message" rows="3" placeholder="Fitness, dietary needs, questions…"></textarea></div>' +
-    '<button class="btn btn-primary btn-block btn-lg" type="submit"><i class="fa-solid fa-mountain-sun"></i> Confirm my spot</button>' +
+    '<div class="flex gap-1 wrap" style="margin-top:4px">' +
+    '<button class="btn btn-outline btn-lg" style="flex:1;min-width:180px" type="submit"><i class="fa-solid fa-mountain-sun"></i> Confirm my spot</button>' +
+    '<button class="btn btn-primary btn-lg" style="flex:1;min-width:180px" type="button" data-pay-now data-unit="' + (hasEarly ? t.earlyBird : t.price) + '"><i class="fa-solid fa-indian-rupee-sign"></i> Pay now &amp; Book</button>' +
+    '</div>' +
     '<div class="wa-alt"><div class="wa-or">or register instantly</div>' +
     '<a class="btn btn-whatsapp btn-block" data-wa="Hi Summit Sage! I\'d like to register for the ' + t.name + ' trek."><i class="fa-brands fa-whatsapp"></i> Register via WhatsApp</a></div>' +
     '<p class="muted center" style="font-size:.8rem;margin-top:12px">You’ll get a scratch-card reward on registration 🎁</p>' +

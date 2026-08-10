@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment status | Summit Sage</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a1628">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230A1628'/%3E%3Cpath d='M8 34L19 15l6 9 3-5 12 15H8z' fill='%23E85D04'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="/js/theme.js"></script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Summit Sage">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="admin-main" style="max-width:560px;min-height:70vh;display:flex;align-items:center;justify-content:center">
+    <section class="card" style="text-align:center;width:100%;padding:36px 28px">
+      <a href="/" class="brand" aria-label="Summit Sage home" style="display:inline-flex;margin-bottom:18px">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0A1628"/><path d="M8 34L19 15l6 9 3-5 12 15H8z" fill="#E85D04"/><path d="M19 15l6 9 3-5 3.6 4.5L27 24l-4 3-4-6-3.5 6H10L19 15z" fill="#fff" opacity=".92"/><circle cx="35" cy="13" r="3.2" fill="#fff"/></svg>
+        <span>Summit<span class="b-sage">Sage</span></span>
+      </a>
+      <div id="payIcon" style="font-size:3rem;margin:6px 0 10px;color:var(--orange)"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+      <h1 id="payTitle" style="font-size:1.5rem">Checking your payment…</h1>
+      <p class="muted" id="payText" style="margin:10px 0 0">Please wait while we confirm the transaction with PhonePe.</p>
+      <div id="payDetails" style="text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:20px 0;display:none"></div>
+      <div id="payActions" style="margin-top:22px;display:none">
+        <a class="btn btn-primary" href="/treks"><i class="fa-solid fa-mountain-sun"></i> Explore more treks</a>
+        <a class="btn btn-outline" href="/" style="margin-left:8px">Home</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      function qs(name) {
+        return new URLSearchParams(window.location.search).get(name) || '';
+      }
+      function inr(paise) {
+        return '₹' + Number((paise || 0) / 100).toLocaleString('en-IN');
+      }
+      var txn = qs('txn');
+      var iconEl = document.getElementById('payIcon');
+      var titleEl = document.getElementById('payTitle');
+      var textEl = document.getElementById('payText');
+      var detailsEl = document.getElementById('payDetails');
+      var actionsEl = document.getElementById('payActions');
+      var tries = 0;
+
+      function render(status, data) {
+        actionsEl.style.display = '';
+        if (status === 'SUCCESS') {
+          iconEl.innerHTML = '<i class="fa-solid fa-circle-check" style="color:#39d98a"></i>';
+          titleEl.textContent = 'Booking confirmed!';
+          textEl.textContent = 'Your payment was successful. A confirmation has been sent to your email.';
+          if (data) {
+            detailsEl.style.display = '';
+            detailsEl.innerHTML =
+              '<div class="flex between" style="margin-bottom:8px"><span class="muted">Trek</span><b>' + (data.trek || '—') + '</b></div>' +
+              '<div class="flex between" style="margin-bottom:8px"><span class="muted">People</span><b>' + (data.people || 1) + '</b></div>' +
+              '<div class="flex between"><span class="muted">Amount paid</span><b style="color:var(--orange)">' + inr(data.amount) + '</b></div>';
+          }
+        } else if (status === 'FAILED') {
+          iconEl.innerHTML = '<i class="fa-solid fa-circle-xmark" style="color:#ff5c6c"></i>';
+          titleEl.textContent = 'Payment failed';
+          textEl.textContent = 'Your payment did not go through. No amount was charged. Please try again.';
+        } else {
+          iconEl.innerHTML = '<i class="fa-solid fa-clock" style="color:#f0a72a"></i>';
+          titleEl.textContent = 'Payment pending';
+          textEl.textContent = 'We are still waiting for confirmation. If money was debited, it will reflect shortly or be refunded.';
+        }
+      }
+
+      function poll() {
+        if (!txn) { render('FAILED'); return; }
+        fetch('/api/payment?action=status&txn=' + encodeURIComponent(txn))
+          .then(function (r) { return r.json().catch(function () { return {}; }); })
+          .then(function (res) {
+            if (res && res.ok) {
+              if (res.status === 'PENDING' && tries < 5) {
+                tries++;
+                setTimeout(poll, 2500);
+                return;
+              }
+              render(res.status, res);
+            } else {
+              render('FAILED');
+            }
+          })
+          .catch(function () { render('FAILED'); });
+      }
+      poll();
+    })();
+  </script>
+</body>
+</html>

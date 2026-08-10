@@ -27,6 +27,7 @@ const adminsHandler = require('./api/admins');
 const treksHandler = require('./api/treks');
 const trekImageHandler = require('./api/trek-image');
 const adminActionHandler = require('./api/admin/[action].js');
+const paymentHandler = require('./api/payment');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -52,6 +53,9 @@ app.all('/api/admin/:action', (req, res) => {
   req.query = Object.assign({}, req.query, { action: req.params.action });
   adminActionHandler(req, res);
 });
+
+// ── Payment API (PhonePe, single function routed by ?action) ───────────
+app.all('/api/payment', (req, res) => paymentHandler(req, res));
 
 // ── Static website (serves /page for /page.html, matching Vercel cleanUrls) ─
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));

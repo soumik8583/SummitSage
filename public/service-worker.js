@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION to invalidate old caches on the next deploy.
  */
 
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const CACHE = 'summitsage-' + CACHE_VERSION;
 
 const PRECACHE = [
