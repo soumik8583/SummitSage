@@ -336,11 +336,18 @@
     var tbody = document.getElementById('regsBody');
     if (!tbody) return;
     if (!rows || rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="9" class="admin-empty">No trek registrations yet.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="11" class="admin-empty">No trek registrations yet.</td></tr>';
       return;
     }
     tbody.innerHTML = rows
       .map(function (r) {
+        var paid = String(r.payment_status || 'pending').toLowerCase() === 'paid';
+        var payTag = paid
+          ? '<span class="admin-tag" style="background:rgba(40,180,90,.15);color:#a9f0c4">Paid · Yes</span>'
+          : '<span class="admin-tag" style="background:rgba(240,167,42,.15);color:#ffd79a">Pending</span>';
+        var amountCell = (paid && r.amount != null && r.amount !== '')
+          ? '₹' + Number(r.amount).toLocaleString('en-IN')
+          : 'NA';
         return (
           '<tr data-id="' + r.id + '">' +
           '<td class="admin-sel"><input type="radio" class="row-sel" name="regsSel" value="' + r.id + '" aria-label="Select this registration"></td>' +
@@ -351,6 +358,8 @@
           '<td>' + (r.city ? esc(r.city) : '—') + '</td>' +
           '<td>' + (r.tshirt_size ? esc(r.tshirt_size) : '—') + '</td>' +
           '<td>' + (r.trek ? esc(r.trek) : '—') + '</td>' +
+          '<td>' + payTag + '</td>' +
+          '<td>' + esc(amountCell) + '</td>' +
           '<td class="admin-date">' + esc(r.created_at) + '</td>' +
           '</tr>'
         );

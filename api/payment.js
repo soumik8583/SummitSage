@@ -216,6 +216,8 @@ async function fetchAndFinalise(merchantTxnId) {
           name: p.name, email: p.email, phone: p.phone,
           people: p.people, city: p.city, tshirt_size: p.tshirt_size,
           emergency_contact: p.emergency_contact, trek: p.trek, message: p.message,
+          payment_status: 'paid',
+          amount: payment.amount != null ? Math.round(Number(payment.amount) / 100) : null,
         });
         registrationId = saved.id;
         // Confirmation email (best-effort).
