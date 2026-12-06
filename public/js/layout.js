@@ -10,17 +10,12 @@
  * the other deferred scripts (effects/main/treks) that wire it up.
  */
 (function () {
-  const MARK =
-    '<svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
-    '<rect width="48" height="48" rx="13" fill="#0A1628"/>' +
-    '<path d="M8 34L19 15l6 9 3-5 12 15H8z" fill="#E85D04"/>' +
-    '<path d="M19 15l6 9 3-5 3.6 4.5L27 24l-4 3-4-6-3.5 6H10L19 15z" fill="#fff" opacity=".92"/>' +
-    '<circle cx="35" cy="13" r="3.2" fill="#fff"/></svg>';
+  const MARK = '<img class="brand-mark" src="/brand-logo.png" alt="Summit Sage — Explore, Dream, Discover">';
 
   const brand =
     '<a href="/" class="brand" aria-label="Summit Sage home">' +
     MARK +
-    '<span>Summit<span class="b-sage">Sage</span><small>Trek · Ascend · Belong</small></span></a>';
+    '<span>Summit<span class="b-sage">Sage</span><small>Explore, Dream, Discover</small></span></a>';
 
   const navLinks =
     '<nav class="nav-links" id="navLinks" aria-label="Primary">' +
@@ -80,9 +75,9 @@
     '<input type="email" name="email" placeholder="you@email.com" aria-label="Email" required>' +
     '<button class="btn btn-primary btn-sm" type="submit"><i class="fa-solid fa-paper-plane"></i></button>' +
     '</form>' +
-    '<p class="muted" style="font-size:.8rem;margin-top:14px">Proudly partnered with <b style="color:#cdd9ec">Decathlon</b></p>' +
+    '' +
     '</div></div>' +
-    '<div class="footer-bottom"><span>© <span id="year">2026</span> Summit Sage · Kolkata, India. All rights reserved. · copyright@soumikmondal723</span>' +
+    '<div class="footer-bottom"><span>© <span id="year">2026</span> Summit Sage · Kolkata, India. All rights reserved.</span>' +
     '<span class="flex gap-1 wrap"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Safety</a></span></div>' +
     '</div></footer>';
 

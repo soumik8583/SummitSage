@@ -63,18 +63,11 @@
   }
 
   function founderCard(f) {
-    return (
-      '<article class="card center" data-reveal>' +
-      '<div class="avatar" style="width:110px;height:110px;font-size:2rem;margin:0 auto 18px;background-image:url(' + f.image + ')"></div>' +
+    return '<article class="card founder-card center" data-reveal>' +
+      '<img class="founder-photo" src="' + f.image + '" alt="' + f.name + '" loading="lazy" decoding="async">' +
       '<h3>' + f.name + '</h3>' +
-      '<p class="accent" style="font-weight:700;font-size:.9rem;margin:4px 0 12px">' + f.role + '</p>' +
-      '<p class="muted" style="font-size:.94rem">' + f.bio + '</p>' +
-      '<div class="social" style="justify-content:center;margin-top:16px">' +
-      '<a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>' +
-      '<a href="https://www.instagram.com/summitsage_?igsh=cHhrZGJjdHI4bzM=" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>' +
-      '<a data-wa aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>' +
-      '</div></article>'
-    );
+      '<p class="accent founder-role">' + f.role + '</p>' +
+      '<p class="muted">' + f.bio + '</p></article>';
   }
 
   // ---- Lightbox for galleries ----
@@ -179,6 +172,8 @@
         default:
           return;
       }
+      const emptyMessages = {testimonials:'Verified customer reviews will appear here when available.',leaderboard:'Community rankings are not yet available.',blog:'New journal articles are coming soon.',gallery:'Original expedition photographs will be added here.',instagram:'Visit our Instagram for updates.'};
+      if (!html && emptyMessages[type]) html = '<p class="muted center" style="grid-column:1/-1;padding:24px">' + emptyMessages[type] + '</p>';
       el.innerHTML = html;
     });
     if (window.SS && window.SS.wireWA) window.SS.wireWA(document);
