@@ -6,7 +6,7 @@
   <title>Admin Dashboard | Summit Sage</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0a1628">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230A1628'/%3E%3Cpath d='M8 34L19 15l6 9 3-5 12 15H8z' fill='%23E85D04'/%3E%3C/svg%3E">
+  <link rel="icon" href="/icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
   <div id="adminDash">
     <header class="admin-topbar">
       <a href="/" class="brand" aria-label="Summit Sage home">
-        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0A1628"/><path d="M8 34L19 15l6 9 3-5 12 15H8z" fill="#E85D04"/><path d="M19 15l6 9 3-5 3.6 4.5L27 24l-4 3-4-6-3.5 6H10L19 15z" fill="#fff" opacity=".92"/><circle cx="35" cy="13" r="3.2" fill="#fff"/></svg>
+        <img class="brand-mark" src="/brand-logo.png" alt="Summit Sage — Explore, Dream, Discover">
         <span>Summit<span class="b-sage">Sage</span> Admin</span>
       </a>
       <div class="spacer"></div>
@@ -50,10 +50,11 @@
     </header>
 
     <main class="admin-main">
-      <h1 style="font-size:1.6rem">User submissions</h1>
+      <h1 style="font-size:1.6rem">Business overview</h1>
       <p class="muted" style="margin:6px 0 22px">Everyone who has reached out — with their contact details and the trek they're interested in.</p>
 
-      <section class="card" style="margin-bottom:26px">
+      <nav class="admin-jump" aria-label="Dashboard sections"><a class="btn btn-outline btn-sm" href="#trek-management">Treks</a><a class="btn btn-outline btn-sm" href="#overview">Overview</a><a class="btn btn-outline btn-sm" href="#registrations">Bookings</a><a class="btn btn-outline btn-sm" href="#subscribers">Subscribers</a><a class="btn btn-outline btn-sm" href="#admin-access">Admins</a></nav>
+<section id="trek-management" class="card" style="margin-bottom:26px">
         <h2 style="font-size:1.2rem;margin-bottom:4px"><i class="fa-solid fa-mountain-sun accent"></i> Trek management</h2>
         <p class="muted" style="margin:0 0 16px;font-size:.92rem">Add treks to the public site or edit existing ones.</p>
         <div class="flex gap-1 wrap">
@@ -83,7 +84,7 @@
         </div>
       </section>
 
-      <div class="admin-stats">
+      <div class="admin-stats" id="overview">
         <div class="admin-stat"><div class="n" id="statTotal">—</div><div class="l">Total submissions</div></div>
         <div class="admin-stat"><div class="n" id="statRegs">—</div><div class="l">Trek registrations</div></div>
         <div class="admin-stat"><div class="n" id="statContacts">—</div><div class="l">Contact enquiries</div></div>
@@ -123,7 +124,7 @@
         </table>
       </div>
 
-      <h2 style="font-size:1.3rem;margin:40px 0 6px">User Registered Trek</h2>
+      <h2 style="font-size:1.3rem;margin:40px 0 6px" id="registrations">User Registered Trek</h2>
       <p class="muted" style="margin:0 0 16px">Everyone who booked a spot through a trek registration form.</p>
       <div class="admin-toolbar">
         <span class="muted" id="regsStatus" style="font-size:.86rem"></span>
@@ -155,7 +156,7 @@
         </table>
       </div>
 
-      <h2 style="font-size:1.3rem;margin:40px 0 6px">Newsletter subscribers</h2>
+      <h2 style="font-size:1.3rem;margin:40px 0 6px" id="subscribers">Newsletter subscribers</h2>
       <p class="muted" style="margin:0 0 16px">People who signed up in the "Join the pack" section for trek drops &amp; alerts.</p>
       <div class="admin-toolbar">
         <div class="admin-row-actions" id="subscribersActions">
@@ -179,7 +180,7 @@
         </table>
       </div>
 
-      <h2 style="font-size:1.3rem;margin:40px 0 6px">Admins with access</h2>
+      <h2 style="font-size:1.3rem;margin:40px 0 6px" id="admin-access">Admins with access</h2>
       <p class="muted" style="margin:0 0 16px">Everyone who can sign in to this control room.</p>
       <div class="admin-toolbar">
         <span class="muted" id="adminsHint" style="font-size:.86rem"></span>

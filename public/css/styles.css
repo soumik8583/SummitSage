@@ -3019,3 +3019,18 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* Summit Sage logo-inspired brand refinement */
+:root { --navy:#141414; --navy-800:#1b1b1b; --navy-700:#222222; --navy-600:#2b2b2b; --navy-500:#343434; --navy-400:#414141; --navy-glass:rgba(30,30,30,.85); --orange:#ffa526; --orange-300:#ffc36c; --orange-600:#c87519; --orange-soft:rgba(255,165,38,.15); --mist:#eee7df; --mist-dim:#bfb5a8; --glow:0 0 0 1px rgba(255,165,38,.35),0 12px 40px rgba(255,165,38,.18); }
+:root[data-theme="light"] { --navy:#f5ede0; --navy-800:#eee4d5; --navy-700:#fff; --navy-600:#faf5ed; --navy-500:#f4e9d9; --navy-400:#e8dccb; --mist:#343434; --mist-dim:#62584d; --ink:#141414; --orange:#a65008; --orange-300:#ffc36c; --orange-600:#874006; }
+.brand-mark { width:88px; height:60px; object-fit:contain; background:white; border-radius:8px; padding:3px; }
+.btn-primary { background:linear-gradient(135deg,#ffc36c,#ffa526); color:#141414; box-shadow:0 6px 20px rgba(255,165,38,.22); }
+.btn-primary:hover { box-shadow:0 10px 28px rgba(255,165,38,.32); }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid #c87519; outline-offset:3px; }
+.btn i { flex-shrink:0; }
+.admin-jump { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
+.admin-jump a { min-height:44px; }
+@media(max-width:600px){.brand-mark{width:64px;height:44px}.admin-jump a{flex:1 1 42%}.admin-topbar{flex-wrap:wrap}}
+
+/* Founder portraits — genuine owner-supplied images */
+.founder-card{overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:10px}.founder-photo{display:block;width:100%;max-width:360px;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%;border-radius:14px;background:var(--navy-700);margin-bottom:8px}.founder-role{font-weight:700;font-size:.9rem;margin:0 0 4px}.founder-card h3{margin:0}
