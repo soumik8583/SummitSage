@@ -100,6 +100,27 @@ turso db tokens create summit-sage     # -> TURSO_AUTH_TOKEN
 ```
 Tables are created automatically on first write.
 
+### Development deployments
+
+- Work on the GitHub `dev` branch and push changes to deploy automatically to the
+  separate Vercel project `soumik6/summit-sage-dev`.
+- Its stable development URL is <https://summit-sage-dev.vercel.app>. Vercel calls
+  this project's stable environment "Production", but it tracks `dev`, not `main`.
+- The original `soumik6/summit-sage` project keeps `main` as its production branch
+  and skips Git builds from `dev`.
+- The development project has no database, email, payment, or admin secrets
+  configured. Static pages work; backend features need separate development
+  credentials before use. Never copy production service credentials.
+- Review changes through a pull request from `dev` to `main` before releasing.
+
+```powershell
+git switch dev
+git push origin dev
+
+# Link local Vercel commands to development, not the live project
+npx.cmd vercel link --yes --scope soumik6 --project summit-sage-dev
+```
+
 ---
 
 ## 🗂️ Project structure
